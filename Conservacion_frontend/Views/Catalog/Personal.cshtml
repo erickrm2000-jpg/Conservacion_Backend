@@ -1,4 +1,57 @@
-﻿@model IReadOnlyList<Conservacion_frontend.Models.Personal>
-@{ ViewData["Title"] = "Personal responsable"; }
-<div class="page-heading"><div><div class="eyebrow">GESTIÃ“N PRINCIPAL</div><h1>Personal responsable</h1><p>Equipo encargado de las labores de conservaciÃ³n.</p></div><a class="btn btn-primary" asp-controller="Crud" asp-action="Create" asp-route-modulo="Personal">+ Nuevo responsable</a></div><div class="table-card"><table class="table align-middle mb-0"><thead><tr><th>Nombre</th><th>Cargo</th><th>Especialidad</th><th>Contacto</th></tr></thead><tbody>@foreach (var x in Model) { <tr><td class="fw-semibold">@x.Nombre</td><td>@x.Cargo</td><td>@x.Especialidad</td><td>@x.Correo<br /><small>@x.Telefono</small></td></tr> }</tbody></table></div>
+@model IReadOnlyList<Personal>
+@{
+    ViewData["Title"] = "Personal responsable";
+    var puedeEditar = User.IsInRole("Administrador");
+}
 
+<div class="page-heading">
+    <div>
+        <h1>Personal responsable</h1>
+        <p>Equipo encargado de las labores de conservación.</p>
+    </div>
+    @if (puedeEditar)
+    {
+        <a asp-controller="Personal" asp-action="Create" class="btn btn-primary">Nuevo registro</a>
+    }
+</div>
+
+<div class="table-card table-responsive">
+    <table class="table align-middle mb-0">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Cargo</th>
+                <th>Especialidad</th>
+                <th>Correo</th>
+                <th>Teléfono</th>
+                @if (puedeEditar)
+                {
+                    <th>Acciones</th>
+                }
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td class="fw-semibold">@item.Nombre</td>
+                    <td>@item.Cargo</td>
+                    <td>@item.Especialidad</td>
+                    <td>@item.Correo</td>
+                    <td>@item.Telefono</td>
+                    @if (puedeEditar)
+                    {
+                        <td>
+                            <a asp-controller="Personal" asp-action="Edit" asp-route-id="@item.IdPersonal" class="btn btn-sm btn-outline-primary">Editar</a>
+                            <a asp-controller="Personal" asp-action="Delete" asp-route-id="@item.IdPersonal" class="btn btn-sm btn-outline-danger">Eliminar</a>
+                        </td>
+                    }
+                </tr>
+            }
+        </tbody>
+    </table>
+    @if (Model.Count == 0)
+    {
+        <p class="p-3 mb-0">Todavía no hay registros.</p>
+    }
+</div>

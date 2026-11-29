@@ -42,3 +42,19 @@ body {
 .login-page { min-height:100vh; display:flex; justify-content:center; align-items:center; background:linear-gradient(135deg,#edf7f0,#f8fbf9); } .login-card { width:410px; padding:42px; background:#fff; border:1px solid var(--line); border-radius:14px; box-shadow:0 10px 35px #295e3c12; } .login-logo { width:50px; height:50px; border-radius:14px; font-size:16px; margin-bottom:28px; } .login-card h1 { font-size:28px; }.login-subtitle { color:var(--muted); line-height:1.5; margin-bottom:28px; }.login-card .eyebrow { margin:0 0 8px; }.demo-hint { margin-top:23px; text-align:center; font-size:11px; color:#9aa59f; }
 @media (max-width:900px) { .sidebar { width:210px; } .content-area { padding:28px 20px; }.stat-grid { grid-template-columns:repeat(2,1fr); } }
 @media (max-width:600px) { .sidebar { display:none; }.topbar { padding:0 18px; }.topbar-user { display:none; }.stat-grid { grid-template-columns:1fr; }.page-heading { display:block; }.page-heading .btn,.date-chip { display:inline-block; margin-top:15px; }.table-card { overflow-x:auto; } }
+
+.side-link--with-icon {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.side-link--with-icon span {
+    margin-left: 0;
+}
+
+.side-link-icon {
+    flex: 0 0 22px;
+    text-align: center;
+    font: 16px/1 "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+}

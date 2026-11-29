@@ -1,4 +1,55 @@
-﻿@model IReadOnlyList<Conservacion_frontend.Models.Especie>
-@{ ViewData["Title"] = "Especies"; }
-<div class="page-heading"><div><div class="eyebrow">INVENTARIO</div><h1>Especies</h1><p>Inventario de flora y fauna protegida.</p></div><a class="btn btn-primary" asp-controller="Crud" asp-action="Create" asp-route-modulo="Especies">+ Nueva especie</a></div><div class="table-card"><table class="table align-middle mb-0"><thead><tr><th>Nombre comÃºn</th><th>Nombre cientÃ­fico</th><th>Tipo</th><th>Estado de conservaciÃ³n</th></tr></thead><tbody>@foreach (var x in Model) { <tr><td class="fw-semibold">@x.NombreComun</td><td><em>@x.NombreCientifico</em></td><td><span class="badge-soft blue-bg">@x.Tipo</span></td><td>@x.EstadoConservacion</td></tr> }</tbody></table></div>
+@model IReadOnlyList<Especie>
+@{
+    ViewData["Title"] = "Especies";
+    var puedeEditar = User.IsInRole("Administrador");
+}
 
+<div class="page-heading">
+    <div>
+        <h1>Especies</h1>
+        <p>Inventario de flora y fauna.</p>
+    </div>
+    @if (puedeEditar)
+    {
+        <a asp-controller="Especies" asp-action="Create" class="btn btn-primary">Nuevo registro</a>
+    }
+</div>
+
+<div class="table-card table-responsive">
+    <table class="table align-middle mb-0">
+        <thead>
+            <tr>
+                <th>Nombre común</th>
+                <th>Nombre científico</th>
+                <th>Tipo</th>
+                <th>Estado de conservación</th>
+                @if (puedeEditar)
+                {
+                    <th>Acciones</th>
+                }
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td class="fw-semibold">@item.NombreComun</td>
+                    <td>@item.NombreCientifico</td>
+                    <td>@item.Tipo</td>
+                    <td>@item.EstadoConservacion</td>
+                    @if (puedeEditar)
+                    {
+                        <td>
+                            <a asp-controller="Especies" asp-action="Edit" asp-route-id="@item.IdEspecie" class="btn btn-sm btn-outline-primary">Editar</a>
+                            <a asp-controller="Especies" asp-action="Delete" asp-route-id="@item.IdEspecie" class="btn btn-sm btn-outline-danger">Eliminar</a>
+                        </td>
+                    }
+                </tr>
+            }
+        </tbody>
+    </table>
+    @if (Model.Count == 0)
+    {
+        <p class="p-3 mb-0">Todavía no hay registros.</p>
+    }
+</div>
