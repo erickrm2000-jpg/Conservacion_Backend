@@ -2,6 +2,6 @@
   <Project Path="Conservacion.AccesoDatos/Conservacion.AccesoDatos.csproj" />
   <Project Path="Conservacion.Entidades/Conservacion.Entidades.csproj" />
   <Project Path="ConservacionAPI/ConservacionAPI.csproj" />
-  <Project Path="Conservacion_frontend/Conservacion_frontend.csproj" />
   <Project Path="Conservacion_LogicaNegocio/Conservacion_LogicaNegocio.csproj" />
+  <Project Path="../Conservacion_frontend/Conservacion_frontend.csproj" />
 </Solution>
