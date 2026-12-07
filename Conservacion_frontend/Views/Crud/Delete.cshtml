@@ -1,0 +1,14 @@
+@model int
+@{
+    var modulo = (string)ViewData["Modulo"]!;
+    ViewData["Title"] = "Eliminar registro";
+}
+<div class="page-heading"><div><h1>Eliminar registro</h1><p>@ViewData["Titulo"]</p></div></div>
+<div class="form-card">
+    <p>¿Querés eliminar el registro #@Model?</p>
+    <form asp-controller="@modulo" asp-action="Delete" asp-route-id="@Model" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+        <button type="submit" class="btn btn-danger">Eliminar</button>
+        <a asp-controller="Catalog" asp-action="@modulo" class="btn btn-light">Cancelar</a>
+    </form>
+</div>

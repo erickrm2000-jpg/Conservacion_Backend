@@ -1,0 +1,35 @@
+@model Amenaza
+
+<div class="mb-3">
+    <label asp-for="Tipo" class="form-label">Tipo de amenaza</label>
+    <input asp-for="Tipo" class="form-control" />
+    <span asp-validation-for="Tipo" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Descripcion" class="form-label">Descripción</label>
+    <textarea asp-for="Descripcion" rows="4" class="form-control"></textarea>
+    <span asp-validation-for="Descripcion" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="NivelRiesgo" class="form-label">Nivel de riesgo</label>
+    <select asp-for="NivelRiesgo" class="form-select">
+        <option value="">Seleccioná una opción</option>
+        <option value="Bajo">Bajo</option>
+        <option value="Medio">Medio</option>
+        <option value="Alto">Alto</option>
+        <option value="Crítico">Crítico</option>
+    </select>
+    <span asp-validation-for="NivelRiesgo" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="FechaReporte" class="form-label">Fecha de reporte</label>
+    <input asp-for="FechaReporte" type="date" class="form-control" />
+    <span asp-validation-for="FechaReporte" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="IdArea" class="form-label">Área</label>
+    <select asp-for="IdArea" asp-items="@(ViewData["Areas"] as Microsoft.AspNetCore.Mvc.Rendering.SelectList)" class="form-select">
+        <option value="">Seleccioná una opción</option>
+    </select>
+    <span asp-validation-for="IdArea" class="text-danger"></span>
+</div>
